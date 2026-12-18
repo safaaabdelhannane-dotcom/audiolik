@@ -247,4 +247,121 @@ const core = [
 
 export const pages = [...core, ...batchA, ...batchB, ...batchC, ...batchD, ...batchE, ...batchF, ...batchG, ...batchH, ...batchI];
 
+/* ==========================================================================
+   MAILLAGE INTERNE (12/2026)
+
+   Constat Search Console du 18/12/2026 :
+     · « audioprothésiste casablanca » et « centre auditif casablanca » restent
+       autour de la 30e place, et Google hésite entre plusieurs pages du site
+       pour chacune de ces deux recherches ;
+     · sept pages publiées en novembre n'ont jamais été visitées par Google :
+       aucune autre page ne pointait vers elles, hormis la liste du pied de page.
+
+   Ce bloc complète la ligne « à lire aussi » (related) de chaque page, sans
+   toucher aux textes ni aux adresses :
+     1. LIBELLÉS — tout lien vers l'une des pages ci-dessous porte un libellé qui
+        dit de quoi parle la page (« Centre auditif à Casablanca » plutôt que
+        « Le centre »). Les libellés arabes et anglais reprennent les titres
+        déjà validés de ces pages.
+     2. LIENS AJOUTÉS — chaque page source reçoit les liens listés, à la suite
+        des siens, sans doublon.
+
+   Pour ajouter un lien : une ligne dans LIENS_AJOUTES. Pour en retirer un :
+   supprimer la ligne. Rien d'autre à modifier.
+   ========================================================================== */
+const LIBELLES = {
+  'audioprothesiste-casablanca': {
+    fr: 'Audioprothésiste à Casablanca',
+    ar: 'أخصائي السمعيات بالدار البيضاء',
+    en: 'Hearing aid specialist in Casablanca',
+  },
+  'centre-de-correction-auditive-casablanca': {
+    fr: 'Centre auditif à Casablanca',
+    ar: 'مركز تصحيح السمع بالدار البيضاء',
+    en: 'Hearing correction centre in Casablanca',
+  },
+  'audioprothesiste-maarif-les-princesses': {
+    fr: 'Audioprothésiste à Maârif',
+    ar: 'أخصائي السمعيات بالمعاريف',
+    en: 'Hearing aid specialist in Maârif',
+  },
+  'choisir-son-audioprothesiste-casablanca': {
+    fr: 'Choisir son audioprothésiste',
+    ar: 'كيفاش تختار أخصائي السمعيات',
+    en: 'How to choose a hearing aid specialist',
+  },
+  'marques-appareils-auditifs-maroc': {
+    fr: "Les marques d'appareils auditifs",
+    ar: 'علامات الأجهزة السمعية',
+    en: 'Hearing aid brands',
+  },
+  'acheter-appareil-auditif-occasion-internet': {
+    fr: "Appareil d'occasion ou acheté en ligne",
+    ar: 'سماعة رخيصة، مستعملة ولا مشرية من الأنترنت',
+    en: 'Cheap, second-hand or online hearing aids',
+  },
+  'lexique-audition-darija': {
+    fr: "L'audition en darija",
+    ar: 'نهضرو على السمع بالدارجة',
+    en: 'Talking about hearing in Moroccan Arabic',
+  },
+  'oreille-bouchee-cerumen': {
+    fr: 'Oreille bouchée',
+    ar: 'الودن مسدودة',
+    en: 'Blocked ear',
+  },
+  'appareil-auditif-enfant-casablanca': {
+    fr: 'Appareiller un enfant',
+    ar: 'تجهيز الطفل بسماعة طبية',
+    en: 'Fitting a child with hearing aids',
+  },
+};
+
+/* page source → pages vers lesquelles elle renvoie en plus */
+const LIENS_AJOUTES = {
+  'audioprothesiste-casablanca': ['audioprothesiste-maarif-les-princesses', 'choisir-son-audioprothesiste-casablanca', 'appareil-auditif-enfant-casablanca'],
+  'centre-de-correction-auditive-casablanca': ['audioprothesiste-maarif-les-princesses', 'choisir-son-audioprothesiste-casablanca', 'appareil-auditif-enfant-casablanca'],
+  'bilan-auditif-casablanca': ['audioprothesiste-casablanca', 'audioprothesiste-maarif-les-princesses', 'lexique-audition-darija', 'oreille-bouchee-cerumen'],
+  'appareils-auditifs-casablanca': ['centre-de-correction-auditive-casablanca', 'marques-appareils-auditifs-maroc', 'acheter-appareil-auditif-occasion-internet'],
+  'perte-auditive': ['audioprothesiste-casablanca', 'lexique-audition-darija', 'oreille-bouchee-cerumen', 'appareil-auditif-enfant-casablanca'],
+  'test-auditif-en-ligne': ['audioprothesiste-casablanca'],
+  'remboursement-appareils-auditifs-maroc': ['audioprothesiste-casablanca', 'centre-de-correction-auditive-casablanca'],
+  'prix-appareil-auditif-maroc': ['audioprothesiste-casablanca', 'centre-de-correction-auditive-casablanca', 'marques-appareils-auditifs-maroc', 'acheter-appareil-auditif-occasion-internet', 'choisir-son-audioprothesiste-casablanca'],
+  'perte-auditive-personnes-agees': ['audioprothesiste-casablanca', 'lexique-audition-darija'],
+  'appareil-auditif-enfant-casablanca': ['audioprothesiste-casablanca', 'centre-de-correction-auditive-casablanca'],
+  'appareils-auditifs-signia': ['centre-de-correction-auditive-casablanca', 'marques-appareils-auditifs-maroc'],
+  'appareils-auditifs-phonak': ['centre-de-correction-auditive-casablanca', 'marques-appareils-auditifs-maroc'],
+  'choisir-son-audioprothesiste-casablanca': ['centre-de-correction-auditive-casablanca', 'audioprothesiste-maarif-les-princesses', 'acheter-appareil-auditif-occasion-internet'],
+  'orl-ou-audioprothesiste': ['centre-de-correction-auditive-casablanca', 'choisir-son-audioprothesiste-casablanca', 'oreille-bouchee-cerumen', 'appareil-auditif-enfant-casablanca'],
+  'acouphenes': ['oreille-bouchee-cerumen', 'lexique-audition-darija'],
+  'entretien-et-reparation-appareils-auditifs': ['acheter-appareil-auditif-occasion-internet', 'oreille-bouchee-cerumen'],
+  'marques-appareils-auditifs-maroc': ['acheter-appareil-auditif-occasion-internet'],
+  'acheter-appareil-auditif-occasion-internet': ['marques-appareils-auditifs-maroc', 'choisir-son-audioprothesiste-casablanca'],
+  'audioprothesiste-maarif-les-princesses': ['choisir-son-audioprothesiste-casablanca'],
+  'oreille-bouchee-cerumen': ['lexique-audition-darija'],
+};
+
+const SLUGS = new Set(pages.map((p) => p.slug));
+for (const [source, cibles] of Object.entries(LIENS_AJOUTES)) {
+  if (!SLUGS.has(source)) throw new Error(`Maillage : page source inconnue « ${source} »`);
+  for (const cible of cibles) {
+    if (!SLUGS.has(cible)) throw new Error(`Maillage : page cible inconnue « ${cible} » (depuis « ${source} »)`);
+    if (!LIBELLES[cible]) throw new Error(`Maillage : libellé manquant pour « ${cible} »`);
+    if (cible === source) throw new Error(`Maillage : « ${source} » ne peut pas pointer vers elle-même`);
+  }
+}
+
+for (const page of pages) {
+  for (const lang of ['fr', 'ar', 'en']) {
+    const contenu = page[lang];
+    if (!contenu) continue;
+    const liens = (contenu.related || []).map((r) =>
+      LIBELLES[r.slug] ? { ...r, label: LIBELLES[r.slug][lang] } : r);
+    for (const cible of LIENS_AJOUTES[page.slug] || []) {
+      if (!liens.some((r) => r.slug === cible)) liens.push({ slug: cible, label: LIBELLES[cible][lang] });
+    }
+    contenu.related = liens;
+  }
+}
+
 export default pages;
